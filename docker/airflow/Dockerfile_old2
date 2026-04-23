@@ -1,0 +1,14 @@
+FROM apache/airflow:2.8.3-python3.11
+
+USER root
+# Garante leitura do bundle de CAs no build (necessário para o pip em alguns ambientes CI/sandbox).
+RUN chmod 755 /etc/ssl/certs
+USER airflow
+
+COPY requirements.txt /tmp/
+
+RUN pip install --no-cache-dir \
+    --constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.8.3/constraints-3.11.txt \
+    -r /tmp/requirements.txt
+
+USER airflow
