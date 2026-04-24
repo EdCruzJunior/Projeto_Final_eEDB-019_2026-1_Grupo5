@@ -9,7 +9,7 @@ default_args = {
     "owner": "data-eng",
     "depends_on_past": False,
     "email": [os.getenv("AIRFLOW_ALERT_EMAIL", "alerts@example.com")],
-    "email_on_failure": True,
+    "email_on_failure": False,
     "email_on_retry": False,
     "retries": 2,
     "retry_delay": timedelta(minutes=5),

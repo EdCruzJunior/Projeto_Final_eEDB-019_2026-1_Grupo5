@@ -1,5 +1,4 @@
-requests==2.32.3
 python-dotenv==1.0.1
-psycopg2-binary==2.9.10
-great-expectations==0.18.21
-dbt-postgres==1.8.2
+psycopg2-binary==2.9.9
+great_expectations==0.17.21
+dbt-postgres==1.7.14

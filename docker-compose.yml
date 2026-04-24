@@ -16,6 +16,7 @@ x-airflow-common: &airflow-common
     AIRFLOW__WEBSERVER__WORKERS: '2'
     AIRFLOW__WEBSERVER__WEB_SERVER_MASTER_TIMEOUT: '300'
     AIRFLOW__WEBSERVER__WEB_SERVER_WORKER_TIMEOUT: '300'
+    AIRFLOW__WEBSERVER__LIMITER_STORAGE_URL: 'redis://redis:6379/0'
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
     POSTGRES_HOST: postgres
     POSTGRES_PORT: 5432
@@ -86,6 +87,8 @@ services:
     depends_on:
       airflow-init:
         condition: service_completed_successfully
+      redis:
+        condition: service_healthy
 
   airflow-scheduler:
     <<: *airflow-common
@@ -94,6 +97,19 @@ services:
     depends_on:
       airflow-init:
         condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    container_name: projeto_final_redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   metabase:
     image: metabase/metabase:latest
